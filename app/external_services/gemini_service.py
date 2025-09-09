@@ -15,7 +15,7 @@ class GeminiService:
         # Initialize the Chat Model (LLM)
         # gemini-1.5-pro-latest is a powerful multimodal model comparable to GPT-4 Turbo
         self.llm = ChatGoogleGenerativeAI(
-            model="gemini-2.5-pro",
+            model="gemini-1.5-pro-latest", # Using a specific version is often better
             google_api_key=google_api_key,
             temperature=0.1,
             # Gemini works best when the system message is converted to a human-like instruction

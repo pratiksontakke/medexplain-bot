@@ -1,6 +1,6 @@
 # medexplain-bot/app/schemas/session.py
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import List, Optional
 import uuid
 from datetime import datetime
@@ -19,9 +19,7 @@ class Session(SessionBase):
     total_chunks: int
     created_at: datetime
     expires_at: datetime
-
-    class Config:
-        orm_mode = True # Allows Pydantic to read data from ORM models
+    model_config = ConfigDict(from_attributes=True)
 
 class SessionResponse(BaseModel):
     success: bool
